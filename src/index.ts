@@ -4,7 +4,7 @@ runMain(defineCommand({
   args: {
     id: {
       type: "string",
-      description: "",
+      description: "selfcn component ID",
       required: true
     }
   },

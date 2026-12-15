@@ -3,22 +3,37 @@
   "version": "1.0.0",
   "description": "Collect your own code and use it just like shadcn.",
   "scripts": {
-    "start": "node --experimental-transform-types src/index.ts",
-    "build": "tsc"
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "pnpm build && node dist/index.js",
+    "update-json-schema": "tsx src/updateJsonSchema.ts"
   },
   "keywords": [
     "selfcn",
     "shadcn-ui"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hevymask/selfcn.git"
+  },
+  "homepage": "https://hevymask.dev/products/program/selfcn",
   "author": "hevymask",
   "license": "ISC",
   "type": "module",
   "bin": "./dist/index.js",
+  "engines": {
+    "node": "*",
+    "pnpm": "*"
+  },
   "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
     "typescript": "^7.0.2"
   },
   "dependencies": {
+    "@clack/prompts": "^1.9.0",
     "citty": "^0.2.2",
+    "octokit": "^5.0.7",
     "zod": "^4.6.7"
   }
 }

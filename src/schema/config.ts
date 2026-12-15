@@ -12,5 +12,3 @@ export const configSchema = z.object({
 
   require: z.array(z.string())
 })
-
-export const configJsonSchema = z.toJSONSchema(configSchema)
