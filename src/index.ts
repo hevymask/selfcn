@@ -1,9 +1,14 @@
-import { defineCommand, runMain } from 'citty'
-import z from 'zod'
+#!/usr/bin/env node
 
-import { log } from './lib/log.ts'
-import { getGithubFile } from './lib/github.ts'
+import z from 'zod'
+import { defineCommand, runMain } from 'citty'
+
+import { errorLog } from './lib/log.ts'
+import { getGithubData } from './lib/github.ts'
+import { validateSchema } from './lib/validate.ts'
+
 import { configSchema } from './schema/config.ts'
+import { setupCommand } from './command/setup.ts'
 
 // Make a space
 console.log()
@@ -24,57 +29,52 @@ runMain(defineCommand({
 
   run: async ({ args }) => {
     const componentIdSchema = z.string().refine(
-      (value) => value.split('/').filter(Boolean).length >= 4, {
-      message: 'At least 4 valid segments are required.'
+      (value) => value.split('/').filter(Boolean).length >= 2, {
+      message: 'At least 2 valid segments are required.'
     })
 
     // Confirm id type
-    const validatedComponentId = componentIdSchema.safeParse(args.id)
-    if (!validatedComponentId.success) {
-      log(['Invalid component ID', `Message: ${validatedComponentId.error.issues[0].message}`], 'error')
+    const validatedComponentId = validateSchema(componentIdSchema.safeParse(args.id), 'log', 'invalid-component-id')
+    if (!validatedComponentId) return
+
+    // Get config.json
+    const componentIdList = validatedComponentId.split('/').filter(Boolean)
+    const configData = await getGithubData({
+      owner: componentIdList[0],
+      repo: componentIdList[1],
+      path: `${componentIdList.slice(2).join('/')}/config.json`
+    })
+
+    // Confirm config data format
+    if (configData.type !== 'file') {
+      if (configData.type === 'notfound') {
+        errorLog('Notfound config.json', 'invalid-config-json')
+        return
+      }
+
+      errorLog('Invalid config.json format', 'invalid-config-json')
       return
     }
 
-    // Get config.json
-    const id = validatedComponentId.data.split('/').filter(Boolean)
-    const configData = await getGithubFile({
-      owner: id[0],
-      repo: id[1],
-      path: `${id.slice(2).join('/')}/config.json`
-    })
-
-    // Confirm config data
-    if (configData.type !== 'file') {
-      if (configData.type === 'notfound') {
-        log(['Invalid component ID', 'Message: Notfound config.json'], 'error')
-      }
-
-      log(['Invalid config.json', 'Message: Invalid config.json format'], 'error')
+    // Confirm whether config data can be converted to JSON
+    let jsonParsedConfigData
+    try {
+      jsonParsedConfigData = JSON.parse(configData.content)
+    } catch {
+      errorLog("Can't parse to json", 'invalid-config-json')
       return
     }
 
     // Confirm config data type
-    const validatedConfigData = configSchema.safeParse(JSON.parse(configData.content))
-    if (!validatedConfigData.success) {
-      log(['Invalid config.json.', `Message: ${validatedConfigData.error.issues[0].message}`], 'error')
-      return
-    }
+    const validatedConfigData = validateSchema(configSchema.safeParse(jsonParsedConfigData), 'log', 'invalid-config-json')
+    if (!validatedConfigData) return
 
     // Test
     console.log(validatedConfigData)
   },
 
   subCommands: {
-    setup: defineCommand({
-      meta: {
-        name: 'setup',
-        description: 'Setup selfcn'
-      },
-
-      run: async () => {
-
-      }
-    })
+    setup: setupCommand
   }
 }))
 

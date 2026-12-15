@@ -2,7 +2,7 @@ import { Octokit, RequestError } from "octokit"
 
 const octokit = new Octokit()
 
-export const getGithubFile = async ({ owner, repo, path }: {
+export const getGithubData = async ({ owner, repo, path }: {
   owner: string;
   repo: string;
   path: string
@@ -12,15 +12,15 @@ export const getGithubFile = async ({ owner, repo, path }: {
   { type: 'other' }
 > => {
   let data
-
   try {
     ({ data } = await octokit.rest.repos.getContent({ owner, repo, path }))
   } catch (error) {
+    // Case notfound
     if (error instanceof RequestError && error.status === 404) {
       return { type: 'notfound' }
     }
 
-    // Other error...
+    // Other error
     throw error
   }
 

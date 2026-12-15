@@ -1,30 +1,48 @@
 import pc from 'picocolors'
 import type { Formatter } from 'picocolors/types.d.ts'
 
-function handleLog(pcFormatter: Formatter, title: string, letter: string | string[]) {
-  if (Array.isArray(letter)) {
-    console.log(`${pcFormatter(title)} ${letter[0]}`)
+function handleLog(headline: string, message: string | string[], pcFormatter: Formatter, ) {
+  if (Array.isArray(message)) {
+    console.log(`${pcFormatter(headline)} ${message[0]}`)
 
-    const secoundLetter = letter.slice(1)
-    for (let i = 0; i < secoundLetter.length; i++) {
-      console.log(`${' '.repeat(title.split('').length)} ${secoundLetter[i]}`)
+    const withoutFirstMessage = message.slice(1)
+    for (let i = 0; i < withoutFirstMessage.length; i++) {
+      console.log(`${' '.repeat(headline.split('').length)} ${withoutFirstMessage[i]}`)
     }
 
     // Make a space
     console.log()
   } else {
-    console.log(`${pcFormatter(title)} ${letter}`)
+    console.log(`${pcFormatter(headline)} ${message}`)
   }
 }
 
-export function log(letter: string | string[], type: 'info' | 'error') {
+export function log(message: string | string[], type: 'Info' | 'Error') {
+  let pcFormatter
   switch (type) {
-    case 'info':
-      handleLog(pc.bgBlueBright, ' Info ', letter)
+    case 'Info':
+      pcFormatter = pc.bgBlueBright
       break
 
-    case 'error':
-      handleLog(pc.bgRedBright, ' Error ', letter)
+    case 'Error':
+      pcFormatter = pc.bgRedBright
       break
   }
+
+  handleLog(` ${type} `, message, pcFormatter)
+}
+
+export type ErrorType = 'invalid-component-id' | 'invalid-config-json'
+export function errorLog(message: string, type: ErrorType) {
+  let name
+  switch (type) {
+    case 'invalid-component-id':
+      name = 'Invalid component id'
+      break
+    case 'invalid-config-json':
+      name = 'Invalid config.json'
+      break
+  }
+
+  log([name, `See https://selfcn.hevymask.dev/docs/error/${type}`, `Message: ${message}`], 'Error')
 }
