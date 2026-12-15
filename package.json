@@ -2,9 +2,8 @@
   "name": "selfcn",
   "version": "1.0.0",
   "description": "Collect your own code and use it just like shadcn.",
-  "main": "index.js",
   "scripts": {
-    "dev": "tsx watch src/index.ts",
+    "start": "node --experimental-transform-types src/index.ts",
     "build": "tsc"
   },
   "keywords": [
@@ -16,7 +15,10 @@
   "type": "module",
   "bin": "./dist/index.js",
   "devDependencies": {
-    "tsx": "^4.23.16",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "citty": "^0.2.2",
+    "zod": "^4.6.7"
   }
 }
