@@ -45,10 +45,13 @@ runMain(defineCommand({
 
     // Get config.json
     const componentIdList = validatedComponentId.split('/').filter(Boolean)
+    const configPath = componentIdList.slice(2).join('/')
     const configData = await getGithubData({
       owner: componentIdList[0],
       repo: componentIdList[1],
-      path: `${componentIdList.slice(2).join('/')}/config.json`
+      path: configPath ?
+        `${configPath}/config.json` :
+        'config.json'
     })
 
     // Confirm config data format
@@ -61,6 +64,7 @@ runMain(defineCommand({
 
           default:
             errorLog(`${configData.code} network error`, 'network')
+            return
         }
       }
 
