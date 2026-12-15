@@ -9,7 +9,6 @@ export const getGithubFile = async ({ owner, repo, path }: {
 }): Promise<
   { type: 'notfound' } |
   { type: 'file'; content: string } |
-  { type: 'dir'; files: { path: string; name: string }[] } |
   { type: 'other' }
 > => {
   let data
@@ -29,14 +28,6 @@ export const getGithubFile = async ({ owner, repo, path }: {
   if (!Array.isArray(data) && data.type === 'file') {
     const content = Buffer.from(data.content, "base64").toString("utf-8")
     return { type: 'file', content }
-  }
-
-  // Case directory
-  if (Array.isArray(data)) {
-    return {
-      type: 'dir',
-      files: data.map(({ type, path, name }) => ({ type, path, name }))
-    }
   }
 
   // Case other

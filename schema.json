@@ -2,6 +2,9 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {
+    "$schema": {
+      "type": "string"
+    },
     "name": {
       "type": "string"
     },
@@ -14,10 +17,7 @@
     "runtime": {
       "type": "array",
       "items": {
-        "type": "string",
-        "enum": [
-          "TypeScript"
-        ]
+        "type": "string"
       }
     }
   },

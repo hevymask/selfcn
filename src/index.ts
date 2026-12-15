@@ -9,6 +9,11 @@ import { configSchema } from './schema/config.ts'
 console.log()
 
 runMain(defineCommand({
+  meta: {
+    name: 'selfcn',
+    description: 'Self version shadcn'
+  },
+
   args: {
     id: {
       type: 'string',
@@ -54,10 +59,18 @@ runMain(defineCommand({
       log(['Invalid config.json.', `Message: ${validatedConfigData.error.issues[0].message}`], 'error')
       return
     }
+
+    // Test
+    console.log(validatedConfigData)
   },
 
   subCommands: {
     setup: defineCommand({
+      meta: {
+        name: 'setup',
+        description: 'Setup selfcn'
+      },
+
       run: async () => {
 
       }
