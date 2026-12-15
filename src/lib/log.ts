@@ -32,7 +32,7 @@ export function log(message: string | string[], type: 'Info' | 'Error') {
   handleLog(` ${type} `, message, pcFormatter)
 }
 
-export type ErrorType = 'invalid-component-id' | 'invalid-config-json'
+export type ErrorType = 'invalid-component-id' | 'invalid-config-json' | 'network'
 export function errorLog(message: string, type: ErrorType) {
   let name
   switch (type) {
@@ -41,6 +41,9 @@ export function errorLog(message: string, type: ErrorType) {
       break
     case 'invalid-config-json':
       name = 'Invalid config.json'
+      break
+    case 'network':
+      name = 'Network'
       break
   }
 

@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-export const configSchema = z.object({
+export const configSchema = z.strictObject({
   // For json schema
   $schema: z.string().optional(),
 

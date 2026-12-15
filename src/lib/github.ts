@@ -7,7 +7,7 @@ export const getGithubData = async ({ owner, repo, path }: {
   repo: string;
   path: string
 }): Promise<
-  { type: 'notfound' } |
+  { type: 'error', code: number } |
   { type: 'file'; content: string } |
   { type: 'other' }
 > => {
@@ -16,8 +16,8 @@ export const getGithubData = async ({ owner, repo, path }: {
     ({ data } = await octokit.rest.repos.getContent({ owner, repo, path }))
   } catch (error) {
     // Case notfound
-    if (error instanceof RequestError && error.status === 404) {
-      return { type: 'notfound' }
+    if (error instanceof RequestError) {
+      return { type: 'error', code: error.status}
     }
 
     // Other error

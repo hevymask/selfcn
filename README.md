@@ -9,6 +9,7 @@ If you want to add a component code, run like `npx selfcn hevymask/selfcn-templa
 
 ## Technology
 - TypeScript
+- pnpm
 - Citty
 - Zod
 - @clack/prompts

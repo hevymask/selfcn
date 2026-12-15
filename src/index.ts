@@ -29,7 +29,13 @@ runMain(defineCommand({
 
   run: async ({ args }) => {
     const componentIdSchema = z.string().refine(
-      (value) => value.split('/').filter(Boolean).length >= 2, {
+      (value) => {
+        const segments = value.split('/')
+        return (
+          segments.length >= 2 && segments.every((segment) => segment.length > 0
+        ))
+      }, {
+
       message: 'At least 2 valid segments are required.'
     })
 
@@ -47,9 +53,15 @@ runMain(defineCommand({
 
     // Confirm config data format
     if (configData.type !== 'file') {
-      if (configData.type === 'notfound') {
-        errorLog('Notfound config.json', 'invalid-config-json')
-        return
+      if (configData.type === 'error') {
+        switch (configData.code) {
+          case 404:
+            errorLog('Notfound config.json', 'invalid-config-json')
+            return
+
+          default:
+            errorLog(`${configData.code} network error`, 'network')
+        }
       }
 
       errorLog('Invalid config.json format', 'invalid-config-json')
