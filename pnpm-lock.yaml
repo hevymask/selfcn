@@ -17,6 +17,9 @@ importers:
       octokit:
         specifier: ^5.0.7
         version: 5.0.7
+      picocolors:
+        specifier: ^1.1.1
+        version: 1.1.1
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -475,6 +478,9 @@ packages:
     resolution: {integrity: sha512-eXwMd2YynKrm6o6nxYvLnlX2pU85Y8fWpilU0udHwMqDymuz/o+0SGFgZYubceYUeuBf4MZjK23m4NMbCU8y4w==}
     engines: {node: '>= 20'}
 
+  picocolors@1.1.1:
+    resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
+
   sisteransi@2.0.1:
     resolution: {integrity: sha512-Xeg0ma58PRiVJnAZKotI4Re8LKcjRIvle3ynYviPguyb7NVYgMqnhCf0zQxxkKj26vxL0ZPsC9cicDyRDeZbwA==}
     engines: {node: '>=20'}
@@ -883,6 +889,8 @@ snapshots:
       '@octokit/request-error': 7.1.2
       '@octokit/types': 18.0.0
       '@octokit/webhooks': 14.4.0
+
+  picocolors@1.1.1: {}
 
   sisteransi@2.0.1: {}
 

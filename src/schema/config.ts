@@ -2,13 +2,7 @@ import { z } from 'zod'
 
 export const configSchema = z.object({
   name: z.string(),
-
-  engine: z.object({
-    node: z.union([
-      z.boolean(),
-      z.string()
-    ])
-  }),
-
-  require: z.array(z.string())
+  entry: z.string(),
+  path: z.string().optional(),
+  runtime: z.array(z.enum(['TypeScript']))
 })

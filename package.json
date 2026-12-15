@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
-    "start": "pnpm build && node dist/index.js",
+    "start": "node dist/index.js",
     "update-json-schema": "tsx src/updateJsonSchema.ts"
   },
   "keywords": [
@@ -34,6 +34,7 @@
     "@clack/prompts": "^1.9.0",
     "citty": "^0.2.2",
     "octokit": "^5.0.7",
+    "picocolors": "^1.1.1",
     "zod": "^4.6.7"
   }
 }

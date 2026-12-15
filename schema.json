@@ -5,32 +5,26 @@
     "name": {
       "type": "string"
     },
-    "engine": {
-      "type": "object",
-      "properties": {
-        "node": {
-          "type": [
-            "boolean",
-            "string"
-          ]
-        }
-      },
-      "required": [
-        "node"
-      ],
-      "additionalProperties": false
+    "entry": {
+      "type": "string"
     },
-    "require": {
+    "path": {
+      "type": "string"
+    },
+    "runtime": {
       "type": "array",
       "items": {
-        "type": "string"
+        "type": "string",
+        "enum": [
+          "TypeScript"
+        ]
       }
     }
   },
   "required": [
     "name",
-    "engine",
-    "require"
+    "entry",
+    "runtime"
   ],
   "additionalProperties": false
 }
