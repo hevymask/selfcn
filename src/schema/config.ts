@@ -4,8 +4,8 @@ export const configSchema = z.strictObject({
   // For json schema
   $schema: z.string().optional(),
 
-  name: z.string(),
-  entry: z.string(),
-  path: z.string().optional(),
-  runtime: z.array(z.string())
+  name: z.string().min(1),
+  entry: z.string().min(1),
+  path: z.string().min(1).optional(),
+  runtime: z.array(z.string().min(1)).optional()
 })

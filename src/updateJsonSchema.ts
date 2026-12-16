@@ -1,9 +1,9 @@
-import z from 'zod'
 import fs from 'fs'
-import path from 'node:path'
+import path from 'path'
+import z from 'zod'
 
-import { log } from './lib/log.ts'
-import { configSchema } from './schema/config.ts'
+import { log } from '@/lib/log'
+import { configSchema } from '@/schema/config'
 
 const jsonSchema = z.toJSONSchema(configSchema)
 const jsonSchemaPath = path.resolve('./schema.json')

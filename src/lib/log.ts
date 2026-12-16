@@ -1,5 +1,5 @@
 import pc from 'picocolors'
-import type { Formatter } from 'picocolors/types.d.ts'
+import type { Formatter } from 'picocolors/types'
 
 function handleLog(headline: string, message: string | string[], pcFormatter: Formatter, ) {
   if (Array.isArray(message)) {
@@ -32,7 +32,7 @@ export function log(message: string | string[], type: 'Info' | 'Error') {
   handleLog(` ${type} `, message, pcFormatter)
 }
 
-export type ErrorType = 'invalid-component-id' | 'invalid-config-json' | 'network'
+export type ErrorType = 'invalid-component-id' | 'invalid-config-json' | 'octokit-network'
 export function errorLog(message: string, type: ErrorType) {
   let name
   switch (type) {
@@ -42,8 +42,8 @@ export function errorLog(message: string, type: ErrorType) {
     case 'invalid-config-json':
       name = 'Invalid config.json'
       break
-    case 'network':
-      name = 'Network'
+    case 'octokit-network':
+      name = 'Octokit network'
       break
   }
 

@@ -6,25 +6,28 @@
       "type": "string"
     },
     "name": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "entry": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "path": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "runtime": {
       "type": "array",
       "items": {
-        "type": "string"
+        "type": "string",
+        "minLength": 1
       }
     }
   },
   "required": [
     "name",
-    "entry",
-    "runtime"
+    "entry"
   ],
   "additionalProperties": false
 }

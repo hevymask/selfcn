@@ -2,15 +2,17 @@ import { Octokit, RequestError } from "octokit"
 
 const octokit = new Octokit()
 
+export type GetGithubDataRes = Promise<
+  { type: 'error', code: number } |
+  { type: 'file'; content: string } |
+  { type: 'other' }
+>
+
 export const getGithubData = async ({ owner, repo, path }: {
   owner: string;
   repo: string;
   path: string
-}): Promise<
-  { type: 'error', code: number } |
-  { type: 'file'; content: string } |
-  { type: 'other' }
-> => {
+}): GetGithubDataRes => {
   let data
   try {
     ({ data } = await octokit.rest.repos.getContent({ owner, repo, path }))

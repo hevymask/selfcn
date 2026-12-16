@@ -4,10 +4,10 @@
   "description": "Collect your own code and use it just like shadcn.",
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "build": "tsc",
-    "start": "node dist/index.js",
-    "prepack": "pnpm build",
-    "update-json-schema": "tsx src/updateJsonSchema.ts"
+    "start": "pnpm build && node dist/index.js",
+    "update-json-schema": "pnpm build && node dist/updateJsonSchema.js",
+    "build": "tsc --noEmit && tsup",
+    "prepack": "pnpm build"
   },
   "keywords": [
     "selfcn",
@@ -22,8 +22,12 @@
   "license": "ISC",
   "type": "module",
   "bin": "./dist/index.js",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "tsup": "^9.0.0",
     "tsx": "^4.23.16",
     "typescript": "^7.0.2"
   },
