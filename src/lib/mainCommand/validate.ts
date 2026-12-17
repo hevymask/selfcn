@@ -1,5 +1,7 @@
 import type { z } from 'zod'
-import { errorLog, type ErrorType } from '@/lib/log'
+import { errorLog } from '@/lib/log'
+
+import type { ErrorType } from '@/lib/log'
 import type { GetGithubDataRes } from '@/lib/github'
 
 export function validateSchema<T>(safeParsed: z.ZodSafeParseResult<T>, type: 'log', errorType: ErrorType) {
@@ -14,7 +16,7 @@ export function validateSchema<T>(safeParsed: z.ZodSafeParseResult<T>, type: 'lo
   }
 }
 
-export async function validateGithubData(data: GetGithubDataRes, {
+export async function validateGithubFile(data: GetGithubDataRes, {
   notfoundErrorMessage,
   notfoundErrorType
 }: {
@@ -25,14 +27,15 @@ export async function validateGithubData(data: GetGithubDataRes, {
 
   // Confirm config data format
   if (resultData.type !== 'file') {
-    if (resultData.type === 'error') {
+    // Case network error
+    if (resultData.type === 'network-error') {
       switch (resultData.code) {
         case 404:
           errorLog(notfoundErrorMessage, notfoundErrorType)
           return null
 
         default:
-          errorLog(`${resultData.code} status code`, 'octokit-network')
+          errorLog(`${resultData.code} status code`, 'octokit-network-error')
           return null
       }
     }

@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 
 import { defineCommand, runMain } from 'citty'
-import { setupCommand } from '@/command/setup/index'
 
-import { runComponentId } from '@/command/main/componentId'
-import { runConfigData } from '@/command/main/configData'
+// Sub commands
+import { setupCommand } from '@/lib/setupCommand/main'
+
+// Main command functions
+import { validateComponentId } from '@/lib/mainCommand/componentId'
+import { getConfigData } from '@/lib/mainCommand/configData'
 
 // Make a space
 console.log()
@@ -12,7 +15,7 @@ console.log()
 runMain(defineCommand({
   meta: {
     name: 'selfcn',
-    description: 'Self version shadcn'
+    description: 'Self version of shadcn'
   },
 
   args: {
@@ -24,10 +27,10 @@ runMain(defineCommand({
   },
 
   run: async ({ args }) => {
-    const componentId = runComponentId(args.id)
+    const componentId = validateComponentId(args.id)
     if (!componentId) return
 
-    const configData = await runConfigData(componentId)
+    const configData = await getConfigData(componentId)
     if (!configData) return
 
     // Test

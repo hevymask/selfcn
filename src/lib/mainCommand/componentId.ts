@@ -1,7 +1,7 @@
 import z from 'zod'
-import { validateSchema } from '@/lib/validate'
+import { validateSchema } from '@/lib/mainCommand/validate'
 
-export function runComponentId(componentId: string) {
+export function validateComponentId(componentId: string) {
   const componentIdSchema = z.string().refine(
     (value) => {
       const segments = value.split('/')
@@ -10,6 +10,7 @@ export function runComponentId(componentId: string) {
       ))
     }, {
 
+    // Because componentId should be <user>/<repo>/<several-paths>
     message: 'At least 2 valid segments are required.'
   })
 

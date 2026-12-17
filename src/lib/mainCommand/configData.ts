@@ -1,10 +1,10 @@
-import { configSchema } from '@/schema/config'
+import { configDataSchema } from '@/lib/configSchema'
 
-import { errorLog } from '@/lib/log'
 import { getGithubData } from '@/lib/github'
-import { validateSchema } from '@/lib/validate'
+import { errorLog } from '@/lib/log'
+import { validateSchema } from '@/lib/mainCommand/validate'
 
-export async function runConfigData(componentId: string) {
+export async function getConfigData(componentId: string) {
   // Get config.json
   const componentIdList = componentId.split('/').filter(Boolean)
   const configPath = componentIdList.slice(2).join('/')
@@ -18,14 +18,14 @@ export async function runConfigData(componentId: string) {
 
   // Confirm config data format
   if (configData.type !== 'file') {
-    if (configData.type === 'error') {
+    if (configData.type === 'network-error') {
       switch (configData.code) {
         case 404:
           errorLog('Notfound config.json', 'invalid-config-json')
           return null
 
         default:
-          errorLog(`${configData.code} status code`, 'octokit-network')
+          errorLog(`${configData.code} status code`, 'octokit-network-error')
           return null
       }
     }
@@ -44,5 +44,5 @@ export async function runConfigData(componentId: string) {
   }
 
   // Confirm config data type
-  return validateSchema(configSchema.safeParse(jsonParsedConfigData), 'log', 'invalid-config-json')
+  return validateSchema(configDataSchema.safeParse(jsonParsedConfigData), 'log', 'invalid-config-json')
 }

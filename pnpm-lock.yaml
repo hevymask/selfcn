@@ -20,6 +20,9 @@ importers:
       picocolors:
         specifier: ^1.1.1
         version: 1.1.1
+      valid-filename:
+        specifier: ^5.0.0
+        version: 5.0.0
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -670,6 +673,10 @@ packages:
       picomatch:
         optional: true
 
+  filename-reserved-regex@4.1.0:
+    resolution: {integrity: sha512-pdgqcVlu789LoYmu0kz4pxSphL0pX/UVFFDJ/kTHk+1ZRc43UiokPZFsRV8OGxW49khh11rj54AhqczGIwLa+g==}
+    engines: {node: '>=20'}
+
   fix-dts-default-cjs-exports@1.0.1:
     resolution: {integrity: sha512-pVIECanWFC61Hzl2+oOCtoJ3F17kglZC/6N94eRWycFgBH35hHx0Li604ZIzhseh97mf2p0cv7vVrOZGoqhlEg==}
 
@@ -844,6 +851,10 @@ packages:
 
   universal-user-agent@7.0.3:
     resolution: {integrity: sha512-TmnEAEAsBJVZM/AADELsK76llnwcf9vMKuPz8JflO1frO8Lchitr0fNaN9d+Ap0BjKtqWqd/J17qeDnXh8CL2A==}
+
+  valid-filename@5.0.0:
+    resolution: {integrity: sha512-ehFCWRZhTFhxr4lG9xbd4Z5uoB/HRgSWWZqdvoSI+JP5wW1kGhOCqoYTLQjr0MUSSQB626T48Ck/olvLQKC5/g==}
+    engines: {node: '>=22'}
 
   zod@4.6.7:
     resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
@@ -1327,6 +1338,8 @@ snapshots:
     optionalDependencies:
       picomatch: 4.0.7
 
+  filename-reserved-regex@4.1.0: {}
+
   fix-dts-default-cjs-exports@1.0.1:
     dependencies:
       magic-string: 0.30.21
@@ -1534,5 +1547,9 @@ snapshots:
   universal-github-app-jwt@2.2.2: {}
 
   universal-user-agent@7.0.3: {}
+
+  valid-filename@5.0.0:
+    dependencies:
+      filename-reserved-regex: 4.1.0
 
   zod@4.6.7: {}

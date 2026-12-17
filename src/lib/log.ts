@@ -19,10 +19,10 @@ function handleLog(headline: string, message: string | string[], pcFormatter: Fo
 
 const logType = {
   Info: pc.bgBlueBright,
-  Error: pc.bgRedBright,
+  Error: pc.bgRedBright
 } as const
 
-export type LogType = keyof typeof logType
+type LogType = keyof typeof logType
 export function log(message: string | string[], type: LogType) {
   const pcFormatter = logType[type]
   handleLog(` ${type} `, message, pcFormatter)
@@ -31,7 +31,7 @@ export function log(message: string | string[], type: LogType) {
 const errorType = {
   'invalid-component-id': 'Invalid component id',
   'invalid-config-json': 'Invalid config.json',
-  'octokit-network': 'Octokit network',
+  'octokit-network-error': 'Octokit network error',
 } as const
 
 export type ErrorType = keyof typeof errorType
@@ -39,7 +39,7 @@ export function errorLog(message: string, type: ErrorType) {
   const logMessage = errorType[type]
 
   log(
-    [logMessage, `See https://selfcn.hevymask.dev/docs/error/${type}`, `Message: ${message}`],
+    [logMessage, `See https://selfcn.workers.dev/docs/error/${type}`, `Message: ${message}`],
     'Error'
   )
 }

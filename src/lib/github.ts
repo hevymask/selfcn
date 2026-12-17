@@ -2,24 +2,26 @@ import { Octokit, RequestError } from "octokit"
 
 const octokit = new Octokit()
 
+export type GetGithubDataReq = {
+  owner: string;
+  repo: string;
+  path: string
+}
+
 export type GetGithubDataRes = Promise<
-  { type: 'error', code: number } |
+  { type: 'network-error', code: number } |
   { type: 'file'; content: string } |
   { type: 'other' }
 >
 
-export const getGithubData = async ({ owner, repo, path }: {
-  owner: string;
-  repo: string;
-  path: string
-}): GetGithubDataRes => {
+export const getGithubData = async ({ owner, repo, path }: GetGithubDataReq): GetGithubDataRes => {
   let data
   try {
     ({ data } = await octokit.rest.repos.getContent({ owner, repo, path }))
   } catch (error) {
-    // Case notfound
+    // Case network error
     if (error instanceof RequestError) {
-      return { type: 'error', code: error.status}
+      return { type: 'network-error', code: error.status}
     }
 
     // Other error
