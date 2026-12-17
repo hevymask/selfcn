@@ -17,35 +17,29 @@ function handleLog(headline: string, message: string | string[], pcFormatter: Fo
   }
 }
 
-export function log(message: string | string[], type: 'Info' | 'Error') {
-  let pcFormatter
-  switch (type) {
-    case 'Info':
-      pcFormatter = pc.bgBlueBright
-      break
+const logType = {
+  Info: pc.bgBlueBright,
+  Error: pc.bgRedBright,
+} as const
 
-    case 'Error':
-      pcFormatter = pc.bgRedBright
-      break
-  }
-
+export type LogType = keyof typeof logType
+export function log(message: string | string[], type: LogType) {
+  const pcFormatter = logType[type]
   handleLog(` ${type} `, message, pcFormatter)
 }
 
-export type ErrorType = 'invalid-component-id' | 'invalid-config-json' | 'octokit-network'
-export function errorLog(message: string, type: ErrorType) {
-  let name
-  switch (type) {
-    case 'invalid-component-id':
-      name = 'Invalid component id'
-      break
-    case 'invalid-config-json':
-      name = 'Invalid config.json'
-      break
-    case 'octokit-network':
-      name = 'Octokit network'
-      break
-  }
+const errorType = {
+  'invalid-component-id': 'Invalid component id',
+  'invalid-config-json': 'Invalid config.json',
+  'octokit-network': 'Octokit network',
+} as const
 
-  log([name, `See https://selfcn.hevymask.dev/docs/error/${type}`, `Message: ${message}`], 'Error')
+export type ErrorType = keyof typeof errorType
+export function errorLog(message: string, type: ErrorType) {
+  const logMessage = errorType[type]
+
+  log(
+    [logMessage, `See https://selfcn.hevymask.dev/docs/error/${type}`, `Message: ${message}`],
+    'Error'
+  )
 }

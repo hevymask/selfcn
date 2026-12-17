@@ -6,8 +6,7 @@
     "dev": "tsx watch src/index.ts",
     "start": "pnpm build && node dist/index.js",
     "update-json-schema": "pnpm build && node dist/updateJsonSchema.js",
-    "build": "tsc --noEmit && tsup",
-    "prepack": "pnpm build"
+    "build": "tsc --noEmit && tsup"
   },
   "keywords": [
     "selfcn",
@@ -22,9 +21,6 @@
   "license": "ISC",
   "type": "module",
   "bin": "./dist/index.js",
-  "imports": {
-    "#/*": "./src/*"
-  },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "tsup": "^9.0.0",

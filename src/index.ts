@@ -24,14 +24,14 @@ runMain(defineCommand({
   },
 
   run: async ({ args }) => {
-    const validatedComponentId = runComponentId(args.id)
-    if (!validatedComponentId) return
+    const componentId = runComponentId(args.id)
+    if (!componentId) return
 
-    const validatedConfigData = await runConfigData(validatedComponentId)
-    if (!validatedConfigData) return
+    const configData = await runConfigData(componentId)
+    if (!configData) return
 
     // Test
-    console.log(validatedConfigData)
+    console.log(configData)
   },
 
   subCommands: {

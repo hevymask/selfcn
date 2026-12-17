@@ -4,9 +4,9 @@ import { errorLog } from '@/lib/log'
 import { getGithubData } from '@/lib/github'
 import { validateSchema } from '@/lib/validate'
 
-export async function runConfigData(validatedComponentId: string) {
+export async function runConfigData(componentId: string) {
   // Get config.json
-  const componentIdList = validatedComponentId.split('/').filter(Boolean)
+  const componentIdList = componentId.split('/').filter(Boolean)
   const configPath = componentIdList.slice(2).join('/')
   const configData = await getGithubData({
     owner: componentIdList[0],

@@ -1,7 +1,7 @@
 import z from 'zod'
 import { validateSchema } from '@/lib/validate'
 
-export function runComponentId(id: string) {
+export function runComponentId(componentId: string) {
   const componentIdSchema = z.string().refine(
     (value) => {
       const segments = value.split('/')
@@ -14,5 +14,5 @@ export function runComponentId(id: string) {
   })
 
   // Confirm id type
-  return validateSchema(componentIdSchema.safeParse(id), 'log', 'invalid-component-id')
+  return validateSchema(componentIdSchema.safeParse(componentId), 'log', 'invalid-component-id')
 }
